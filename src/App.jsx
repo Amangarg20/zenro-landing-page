@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
   Award,
   BriefcaseBusiness,
-  CalendarDays,
   Check,
   ChevronDown,
   CircleDollarSign,
+  CreditCard,
   ClipboardCheck,
   Clock3,
   Download,
@@ -19,6 +19,7 @@ import {
   Menu,
   MessageCircle,
   Mic2,
+  PlayCircle,
   ShieldCheck,
   Sparkles,
   Star,
@@ -200,6 +201,57 @@ const stories = [
   }
 ];
 
+const mediaStories = [
+  {
+    type: "video",
+    src: "/media/sagar-testimonial.mp4",
+    title: "Student Testimonial",
+    label: "Sagar shares his Zenro experience"
+  },
+  {
+    type: "video",
+    src: "/media/trust-building-reel.mp4",
+    title: "Trust Building Session",
+    label: "Inside Zenro's guided readiness ecosystem"
+  },
+  {
+    type: "video",
+    src: "/media/student-interaction.mp4",
+    title: "Student Interaction",
+    label: "Learners building speaking confidence"
+  },
+  {
+    type: "video",
+    src: "/media/japan-readiness-session.mp4",
+    title: "Japan Readiness Moment",
+    label: "Career-focused exposure for serious aspirants"
+  },
+  {
+    type: "image",
+    src: "/media/training-session.jpg",
+    title: "Operational Exposure",
+    label: "Students learning through practical sessions"
+  },
+  {
+    type: "image",
+    src: "/media/japanese-team.jpg",
+    title: "Japan Network Credibility",
+    label: "Building confidence through real interactions"
+  },
+  {
+    type: "image",
+    src: "/media/student-interaction-photo.jpg",
+    title: "Mentor Interaction",
+    label: "Guided discussion around Japan readiness"
+  }
+];
+
+const paymentOptions = [
+  ["Razorpay", "Cards, UPI and net banking support", CreditCard],
+  ["HDFC Bank", "Bank transfer and payment link support", CircleDollarSign],
+  ["ShopSe", "Consumer financing option where available", ClipboardCheck]
+];
+
 const faqs = [
   {
     q: "Is Zenro only a Japanese language institute?",
@@ -285,6 +337,98 @@ function OutlineButton({ children, icon: Icon = Download, onClick }) {
   );
 }
 
+function JapanMotif({ dark = false }) {
+  const line = dark ? "bg-white/10" : "bg-zinc-900/10";
+  const petal = dark ? "bg-red-200/20" : "bg-red-200/45";
+
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className={`absolute right-[-7rem] top-24 h-64 w-64 rounded-full border ${dark ? "border-red-200/10" : "border-red-200/40"}`} />
+      <div className={`absolute bottom-12 left-[-5rem] h-40 w-72 ${dark ? "bg-white/[0.035]" : "bg-zinc-950/[0.035]"}`} style={{ clipPath: "polygon(50% 0, 100% 100%, 0 100%)" }} />
+      <div className={`absolute bottom-12 left-20 h-24 w-44 ${dark ? "bg-red-200/[0.055]" : "bg-red-100/70"}`} style={{ clipPath: "polygon(50% 0, 100% 100%, 0 100%)" }} />
+      {[12, 28, 48, 66, 82].map((left, index) => (
+        <span
+          key={left}
+          className={`absolute h-3 w-2 rounded-full ${petal}`}
+          style={{
+            left: `${left}%`,
+            top: `${16 + index * 13}%`,
+            transform: `rotate(${25 + index * 19}deg)`
+          }}
+        />
+      ))}
+      <div className={`absolute left-8 top-1/3 h-px w-28 ${line}`} />
+      <div className={`absolute right-16 bottom-1/3 h-px w-36 ${line}`} />
+    </div>
+  );
+}
+
+function MediaCarousel({ compact = false }) {
+  const [active, setActive] = useState(0);
+  const current = mediaStories[active];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActive((item) => (item + 1) % mediaStories.length);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.07] p-3 shadow-2xl backdrop-blur-xl">
+      <div className="relative overflow-hidden rounded-[1.5rem] bg-zinc-900">
+        <div className={`${compact ? "aspect-[4/5]" : "aspect-[16/11]"} w-full`}>
+          {current.type === "video" ? (
+            <video
+              key={current.src}
+              src={current.src}
+              className="h-full w-full object-cover"
+              muted
+              playsInline
+              autoPlay
+              loop
+              controls={false}
+              onClick={(event) => {
+                event.currentTarget.muted = false;
+                event.currentTarget.controls = true;
+                event.currentTarget.play();
+              }}
+            />
+          ) : (
+            <img src={current.src} alt={current.title} className="h-full w-full object-cover" />
+          )}
+        </div>
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950 via-zinc-950/55 to-transparent p-5 text-white">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-red-200">Success Story</p>
+              <h3 className="mt-2 text-xl font-black">{current.title}</h3>
+              <p className="mt-1 text-sm font-semibold text-zinc-300">{current.label}</p>
+            </div>
+            {current.type === "video" && (
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-zinc-950 shadow-lg">
+                <PlayCircle className="h-6 w-6" />
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+      <div className="mt-4 flex items-center justify-center gap-2">
+        {mediaStories.map((item, index) => (
+          <button
+            key={item.src}
+            onClick={() => setActive(index)}
+            className={`h-2 rounded-full transition-all ${active === index ? "w-8 bg-red-500" : "w-2 bg-white/30"}`}
+            aria-label={`Show ${item.title}`}
+          />
+        ))}
+      </div>
+      <p className="mt-3 text-center text-xs font-semibold text-zinc-300">Slides change every 5 seconds. Tap a video to watch with sound and controls.</p>
+    </div>
+  );
+}
+
 function Navbar() {
   const [open, setOpen] = useState(false);
 
@@ -342,6 +486,7 @@ function Navbar() {
 function Hero() {
   return (
     <section id="top" className="relative overflow-hidden bg-zinc-950 pt-28 text-white sm:pt-32">
+      <JapanMotif dark />
       <div className="absolute inset-0 opacity-70">
         <div className="absolute left-1/2 top-0 h-[560px] w-[560px] -translate-x-1/2 rounded-full bg-red-600/20 blur-3xl" />
         <div className="absolute right-0 top-24 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl" />
@@ -380,56 +525,7 @@ function Hero() {
           transition={{ duration: 0.7, delay: 0.15 }}
           className="relative"
         >
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.07] p-4 shadow-2xl backdrop-blur-xl">
-            <div className="rounded-[1.5rem] bg-white p-5 text-zinc-950">
-              <div className="flex items-center justify-between border-b border-zinc-100 pb-5">
-                <div className="flex items-center gap-3">
-                  <img src="/zenro-logo.png" alt="" className="h-11 w-11 rounded-full object-contain" />
-                  <div>
-                    <p className="font-black">Zenro Japan Career Program</p>
-                    <p className="text-sm font-semibold text-zinc-500">10 month guided pathway</p>
-                  </div>
-                </div>
-                <div className="rounded-full bg-red-50 px-3 py-1 text-xs font-black text-red-700">Select</div>
-              </div>
-
-              <div className="mt-6 grid gap-3">
-                {[
-                  ["N5 Foundation", "Live classes + career awareness"],
-                  ["N4 Career Foundation", "Native exposure + speaking drills"],
-                  ["Career Readiness", "Mentor support + profile building"],
-                  ["Eligible Opportunities", "Possible interviews after evaluation"]
-                ].map(([title, text], index) => (
-                  <motion.div
-                    key={title}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.25 + index * 0.08 }}
-                    className="flex items-center gap-4 rounded-2xl border border-zinc-100 bg-zinc-50 p-4"
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-sm font-black text-white">
-                      {index + 1}
-                    </div>
-                    <div>
-                      <p className="font-black">{title}</p>
-                      <p className="text-sm text-zinc-500">{text}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-
-              <div className="mt-5 rounded-2xl bg-zinc-950 p-5 text-white">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm font-semibold text-zinc-400">Launch scholarship price</p>
-                    <p className="text-2xl font-black">₹39,999-₹44,999</p>
-                  </div>
-                  <CalendarDays className="h-10 w-10 text-red-300" />
-                </div>
-                <p className="mt-4 text-sm leading-6 text-zinc-300">Block your July Intake seat with ₹5,000. Complete remaining payment within 30 days.</p>
-              </div>
-            </div>
-          </div>
+          <MediaCarousel compact />
         </motion.div>
       </div>
     </section>
@@ -438,8 +534,9 @@ function Hero() {
 
 function WhyJapan() {
   return (
-    <section className="bg-white px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
+    <section className="relative overflow-hidden bg-white px-4 py-20 sm:px-6 lg:px-8">
+      <JapanMotif />
+      <div className="relative mx-auto max-w-7xl">
         <SectionHeader
           eyebrow="Why Japan"
           title="Japan Is Creating One Of The Biggest Global Career Opportunities"
@@ -626,8 +723,9 @@ function Programs() {
 
 function CareerPathway() {
   return (
-    <section id="pathway" className="bg-white px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
+    <section id="pathway" className="relative overflow-hidden bg-white px-4 py-20 sm:px-6 lg:px-8">
+      <JapanMotif />
+      <div className="relative mx-auto max-w-7xl">
         <SectionHeader
           eyebrow="Career Pathway"
           title="A Clear Roadmap From Language Learning To Japan Readiness"
@@ -662,8 +760,9 @@ function CareerPathway() {
 
 function ZenroSelect() {
   return (
-    <section className="overflow-hidden bg-zinc-50 px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr]">
+    <section className="relative overflow-hidden bg-zinc-50 px-4 py-20 sm:px-6 lg:px-8">
+      <JapanMotif />
+      <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr]">
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
           <p className="mb-3 text-sm font-black uppercase tracking-[0.18em] text-red-600">Zenro Select</p>
           <h2 className="text-4xl font-black leading-tight text-zinc-950 lg:text-5xl">Exclusive Career Webinars For Serious Japan Aspirants</h2>
@@ -732,37 +831,44 @@ function WhoFor() {
 
 function Stories() {
   return (
-    <section id="stories" className="bg-zinc-950 px-4 py-20 text-white sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
+    <section id="stories" className="relative overflow-hidden bg-zinc-950 px-4 py-20 text-white sm:px-6 lg:px-8">
+      <JapanMotif dark />
+      <div className="relative mx-auto max-w-7xl">
         <SectionHeader
           light
-          eyebrow="Student Direction"
-          title="A Transformation Story Starts With Clarity"
-          text="Zenro’s proof architecture focuses on serious progress: language confidence, career awareness, profile readiness and a stronger Japan roadmap."
+          eyebrow="Success Stories"
+          title="Real Students. Real Interactions. Real Japan Readiness."
+          text="A premium pathway should feel visible. Watch student testimonials, interaction moments, mentor-led sessions, and Japan network credibility from inside the Zenro ecosystem."
         />
-        <div className="grid gap-5 md:grid-cols-3">
-          {stories.map((story, index) => (
-            <motion.div
-              key={story.name}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08 }}
-              className="rounded-3xl border border-white/10 bg-white/[0.07] p-6 backdrop-blur transition hover:-translate-y-1 hover:bg-white/[0.1]"
-            >
-              <div className="mb-6 flex gap-1 text-amber-300">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-current" />
-                ))}
-              </div>
-              <p className="text-lg font-semibold leading-8 text-zinc-100">“{story.quote}”</p>
-              <div className="mt-7 border-t border-white/10 pt-5">
-                <p className="font-black">{story.name}</p>
-                <p className="text-sm text-zinc-400">{story.role}</p>
-              </div>
-            </motion.div>
-          ))}
+        <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_.85fr]">
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <MediaCarousel />
+          </motion.div>
+
+          <div className="grid gap-4">
+            {stories.map((story, index) => (
+              <motion.div
+                key={story.name}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.08 }}
+                className="rounded-3xl border border-white/10 bg-white/[0.07] p-5 backdrop-blur transition hover:bg-white/[0.1]"
+              >
+                <div className="mb-4 flex gap-1 text-amber-300">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-current" />
+                  ))}
+                </div>
+                <p className="text-base font-semibold leading-7 text-zinc-100">"{story.quote}"</p>
+                <div className="mt-5 border-t border-white/10 pt-4">
+                  <p className="font-black">{story.name}</p>
+                  <p className="text-sm text-zinc-400">{story.role}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -798,6 +904,21 @@ function JulyIntake() {
               </div>
             ))}
           </div>
+        </div>
+        <div className="mt-10 border-t border-white/10 pt-8">
+          <p className="mb-4 text-sm font-black uppercase tracking-[0.18em] text-red-200">Direct Pay Options</p>
+          <div className="grid gap-4 md:grid-cols-3">
+            {paymentOptions.map(([name, text, Icon]) => (
+              <div key={name} className="rounded-3xl border border-white/10 bg-white/10 p-5">
+                <Icon className="mb-4 h-7 w-7 text-red-200" />
+                <p className="text-lg font-black">{name}</p>
+                <p className="mt-2 text-sm leading-6 text-zinc-300">{text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-xs leading-6 text-zinc-400">
+            Payment links and financing options are subject to provider availability, approval and applicable terms.
+          </p>
         </div>
       </div>
     </section>
