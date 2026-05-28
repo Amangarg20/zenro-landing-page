@@ -328,6 +328,24 @@ const googleReviews = [
 
 const mediaStories = [
   {
+    type: "image",
+    src: "/zenro-moments/placed-candidates.jpg",
+    title: "Visa Milestone",
+    label: "Candidates holding their Japan visa documents"
+  },
+  {
+    type: "image",
+    src: "/zenro-moments/candidate-received-in-japan.jpg",
+    title: "Arrival Support",
+    label: "Candidate received by the Japan team"
+  },
+  {
+    type: "image",
+    src: "/zenro-moments/dhikil-japan-restaurant.jpg",
+    title: "Life In Japan",
+    label: "A placed candidate settling into Japan"
+  },
+  {
     type: "video",
     src: "/media/sagar-testimonial.mp4",
     title: "Student Testimonial",
@@ -353,21 +371,47 @@ const mediaStories = [
   },
   {
     type: "image",
-    src: "/media/training-session.jpg",
-    title: "Operational Exposure",
-    label: "Students learning through practical sessions"
+    src: "/zenro-moments/students-founder-interaction.png",
+    title: "Founder Interaction",
+    label: "Students interacting with Zenro mentors and leadership"
+  }
+];
+
+const realMoments = [
+  {
+    title: "Japan Team Visit",
+    text: "Real interactions between Zenro students, trainers, and visiting Japan-side stakeholders.",
+    src: "/zenro-moments/japan-team-india-session.jpg",
+    tag: "Network credibility",
+    className: "lg:col-span-2"
   },
   {
-    type: "image",
-    src: "/media/japanese-team.jpg",
-    title: "Japan Network Credibility",
-    label: "Building confidence through real interactions"
+    title: "World-Class Simulator Training",
+    text: "Hands-on exposure helps candidates understand workplace expectations beyond classroom learning.",
+    src: "/zenro-moments/world-class-simulator-training.jpg",
+    tag: "Practical readiness",
+    className: ""
   },
   {
-    type: "image",
-    src: "/media/student-interaction-photo.jpg",
-    title: "Mentor Interaction",
-    label: "Guided discussion around Japan readiness"
+    title: "Student & Founder Interaction",
+    text: "Guided conversations help students connect their goals with a practical Japan preparation roadmap.",
+    src: "/zenro-moments/students-founder-interaction.png",
+    tag: "Mentor access",
+    className: ""
+  },
+  {
+    title: "Auto Technician Exposure",
+    text: "Career-focused training moments bring the Japan pathway closer to real work environments.",
+    src: "/zenro-moments/zenro-team-auto-technicians.jpg",
+    tag: "Skill pathway",
+    className: ""
+  },
+  {
+    title: "India-Japan Collaboration",
+    text: "The Zenro ecosystem is built around language, culture, process, and cross-border readiness.",
+    src: "/zenro-moments/india-japan-flags-office.jpg",
+    tag: "Japan connect",
+    className: "lg:col-span-2"
   }
 ];
 
@@ -422,24 +466,8 @@ const quizQuestions = [
     options: ["Better income", "International exposure", "Career growth", "A fresh start"]
   },
   {
-    q: "How would your friends describe you?",
-    options: ["Hardworking", "Focused", "Friendly", "Quick learner"]
-  },
-  {
-    q: "What type of work feels most satisfying?",
-    options: ["Building things", "Helping people", "Solving problems", "Learning new skills"]
-  },
-  {
     q: "If you got the right opportunity in Japan, how soon would you want to begin?",
     options: ["Immediately", "Within 3 months", "Exploring options", "Just curious for now"]
-  },
-  {
-    q: "Which work culture sounds most exciting to you?",
-    options: ["Fast-moving & energetic", "Structured & disciplined", "Team-oriented", "Skill-focused"]
-  },
-  {
-    q: "What would make you happiest 2 years from now?",
-    options: ["Financial stability", "International lifestyle", "Helping my family", "Personal growth"]
   },
   {
     q: "Which statement sounds most like you?",
@@ -1001,6 +1029,67 @@ function TrustSection() {
   );
 }
 
+function RealZenroMoments() {
+  return (
+    <section className="relative overflow-hidden bg-zinc-50 px-4 py-20 sm:px-6 lg:px-8">
+      <JapanMotif />
+      <div className="relative mx-auto max-w-7xl">
+        <SectionHeader
+          eyebrow="Real Zenro Moments"
+          title="Proof You Can See, Not Just Promises You Read"
+          text="A Japan pathway becomes more believable when students can see the people, training spaces, mentor conversations, and cross-border interactions behind it."
+        />
+
+        <div className="grid auto-rows-[22rem] gap-4 lg:grid-cols-4">
+          {realMoments.map((moment, index) => (
+            <motion.article
+              key={moment.title}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ delay: index * 0.06 }}
+              className={`group relative overflow-hidden rounded-[2rem] bg-zinc-950 shadow-soft ${moment.className}`}
+            >
+              <img
+                src={moment.src}
+                alt={moment.title}
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/35 to-transparent" />
+              <div className="absolute left-5 right-5 top-5 flex items-center justify-between gap-4">
+                <span className="rounded-full border border-white/15 bg-white/15 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-white backdrop-blur">
+                  {moment.tag}
+                </span>
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-red-600 shadow-lg">
+                  <Check className="h-5 w-5" />
+                </span>
+              </div>
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                <h3 className="text-2xl font-black leading-tight">{moment.title}</h3>
+                <p className="mt-3 max-w-xl text-sm font-semibold leading-6 text-zinc-200">{moment.text}</p>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        <div className="mt-6 grid gap-4 rounded-[2rem] border border-zinc-200 bg-white p-5 shadow-soft md:grid-cols-3">
+          {[
+            ["Training", "Hands-on learning environments and readiness exposure."],
+            ["Mentorship", "Students meeting trainers, founders, and Japan-side stakeholders."],
+            ["Transition", "Visible milestones from preparation to Japan arrival."]
+          ].map(([title, text]) => (
+            <div key={title} className="rounded-3xl bg-zinc-50 p-5">
+              <p className="text-sm font-black uppercase tracking-[0.18em] text-red-600">{title}</p>
+              <p className="mt-2 text-sm font-semibold leading-6 text-zinc-600">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Programs() {
   return (
     <section id="programs" className="bg-zinc-950 px-4 py-20 text-white sm:px-6 lg:px-8">
@@ -1188,8 +1277,8 @@ function Stories() {
         <SectionHeader
           light
           eyebrow="Success Stories"
-          title="Student Stories, Live Interactions, And Japan Readiness"
-          text="A premium pathway should feel visible. Watch student testimonials, interaction moments, mentor-led sessions, and Japan network credibility from inside the Zenro ecosystem."
+          title="Student Milestones From Training To Japan"
+          text="A premium pathway should feel visible. See candidate milestones, Japan arrival moments, student interactions, and readiness stories from inside the Zenro ecosystem."
         />
         <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_.85fr]">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
@@ -1567,12 +1656,12 @@ function LeadForm() {
       <div className="relative mx-auto max-w-7xl">
         <div className="mx-auto max-w-4xl text-center">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-            <p className="mb-3 text-sm font-black uppercase tracking-[0.18em] text-red-600">45-second assessment</p>
+            <p className="mb-3 text-sm font-black uppercase tracking-[0.18em] text-red-600">Japan pathway finder</p>
             <h2 className="text-4xl font-black leading-tight text-zinc-950 sm:text-5xl">
-              Discover Your Japan Career Personality 🇯🇵
+              Find Your Perfect Japan Career Pathway
             </h2>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-zinc-600">
-              Take this 45-second interactive assessment to explore career pathways and opportunities in Japan.
+              Answer a few quick questions to understand which Japan career direction could fit your goals, work style, and readiness.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <PrimaryButton onClick={startAssessment} icon={Sparkles}>Start Assessment</PrimaryButton>
@@ -1580,15 +1669,28 @@ function LeadForm() {
             </div>
             <div className="mt-8 grid gap-3 sm:grid-cols-3">
               {[
-                ["10", "quick questions"],
+                ["6", "guided questions"],
                 ["0", "typing in quiz"],
-                ["45s", "to unlock guide"]
+                ["1", "career guide unlocked"]
               ].map(([value, label]) => (
                 <div key={label} className="rounded-3xl border border-zinc-200 bg-white/75 p-4 shadow-soft backdrop-blur">
                   <p className="text-3xl font-black text-zinc-950">{value}</p>
                   <p className="mt-1 text-xs font-black uppercase tracking-[0.16em] text-red-600">{label}</p>
                 </div>
               ))}
+            </div>
+            <div className="mx-auto mt-6 grid max-w-3xl gap-4 rounded-[2rem] border border-zinc-200 bg-white/80 p-4 text-left shadow-soft backdrop-blur sm:grid-cols-[8rem_1fr] sm:items-center">
+              <img
+                src="/zenro-moments/students-founder-interaction.png"
+                alt="Students interacting with Zenro mentors"
+                className="h-32 w-full rounded-[1.25rem] object-cover sm:h-28"
+              />
+              <div>
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-red-600">Human guidance</p>
+                <p className="mt-2 text-lg font-black leading-tight text-zinc-950">
+                  Built around real conversations with students, mentors, and career readiness teams.
+                </p>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -1851,6 +1953,7 @@ export default function App() {
       <WhyZenro />
       <SakuraDivider />
       <TrustSection />
+      <RealZenroMoments />
       <Programs />
       <SakuraDivider dark />
       <CareerPathway />
