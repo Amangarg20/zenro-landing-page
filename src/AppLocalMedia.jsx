@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   Award,
+  BookOpen,
   BriefcaseBusiness,
   Check,
   ChevronDown,
@@ -11,19 +12,26 @@ import {
   ClipboardCheck,
   Clock3,
   Download,
+  Factory,
   FileCheck2,
   Globe2,
   GraduationCap,
   Handshake,
+  Heart,
   Languages,
+  Mail,
+  MapPin,
   Menu,
   MessageCircle,
   Mic2,
+  Phone,
   PlayCircle,
+  Send,
   ShieldCheck,
   Sparkles,
   Star,
   Target,
+  User,
   Users,
   X
 } from "lucide-react";
@@ -194,11 +202,25 @@ const programs = [
 ];
 
 const recruiterLogos = [
-  "Toyota",
-  "Honda",
-  "Nissan",
-  "Suzuki",
-  "Mitsubishi",
+  ["Toyota", "/recruiters/toyota.png", "Automotive"],
+  ["Honda", "/recruiters/honda.png", "Automotive"],
+  ["Suzuki", "/recruiters/suzuki.png", "Automotive"],
+  ["Nissan", "/recruiters/nissan.png", "Automotive"],
+  ["Denso", "/recruiters/denso.png", "Mobility tech"],
+  ["Mitsubishi Heavy Industries", "/recruiters/mitsubishi.png", "Engineering"],
+  ["FANUC", "/recruiters/fanuc.png", "Robotics"],
+  ["Komatsu", "/recruiters/komatsu.png", "Manufacturing"],
+  ["Ajinomoto", "/recruiters/ajinomoto.png", "Food industry"],
+  ["Aeon", "/recruiters/aeon.png", "Retail"],
+  ["Uniqlo", "/recruiters/uniqlo.png", "Retail"],
+  ["Shimizu", "/recruiters/shimizu.png", "Construction"],
+  ["Kajima", "/recruiters/kajima.png", "Construction"],
+  ["Taisei", "/recruiters/taisei.png", "Construction"],
+  ["Mazda", "/recruiters/mazda.png", "Automotive"],
+  ["Nichi Gakkan", "/recruiters/nichi-gakkan.png", "Healthcare services"]
+];
+
+const moreRecruiters = [
   "Hitachi",
   "Panasonic",
   "Sony",
@@ -209,7 +231,8 @@ const recruiterLogos = [
   "SoftBank",
   "Fast Retailing",
   "Recruit",
-  "Aeon"
+  "Benesse Style Care",
+  "Saitoshi"
 ];
 
 const pathway = [
@@ -379,6 +402,59 @@ const faqs = [
     q: "What happens after employer selection?",
     a: "Visa and documentation support is provided after employer selection, subject to applicable rules, documentation and other conditions."
   }
+];
+
+const quizQuestions = [
+  {
+    q: "Which kind of future excites you most?",
+    options: ["Living independently abroad", "Earning a stronger income", "Building a global career", "Supporting family financially"]
+  },
+  {
+    q: "Which environment would you enjoy working in?",
+    options: ["Fast-paced production environment", "Professional office setup", "Customer-facing hospitality role", "Hands-on technical workspace"]
+  },
+  {
+    q: "Pick a Japanese city vibe",
+    options: ["Tokyo — ambitious & energetic", "Osaka — friendly & lively", "Hokkaido — calm & peaceful", "Kyoto — disciplined & traditional"]
+  },
+  {
+    q: "What motivates you the MOST?",
+    options: ["Better income", "International exposure", "Career growth", "A fresh start"]
+  },
+  {
+    q: "How would your friends describe you?",
+    options: ["Hardworking", "Focused", "Friendly", "Quick learner"]
+  },
+  {
+    q: "What type of work feels most satisfying?",
+    options: ["Building things", "Helping people", "Solving problems", "Learning new skills"]
+  },
+  {
+    q: "If you got the right opportunity in Japan, how soon would you want to begin?",
+    options: ["Immediately", "Within 3 months", "Exploring options", "Just curious for now"]
+  },
+  {
+    q: "Which work culture sounds most exciting to you?",
+    options: ["Fast-moving & energetic", "Structured & disciplined", "Team-oriented", "Skill-focused"]
+  },
+  {
+    q: "What would make you happiest 2 years from now?",
+    options: ["Financial stability", "International lifestyle", "Helping my family", "Personal growth"]
+  },
+  {
+    q: "Which statement sounds most like you?",
+    options: ["I want a bigger future", "I’m ready to work hard for growth", "I want to challenge myself", "I don’t want an average life"]
+  }
+];
+
+const processingMessages = ["Matching opportunities…", "Building your insights…", "Preparing recommendations…"];
+
+const resourceCards = [
+  ["Japan Preparation Roadmap", BookOpen],
+  ["Industry Insights", Factory],
+  ["Career Pathways", BriefcaseBusiness],
+  ["Student Success Stories", Heart],
+  ["Interview Preparation Tips", Mic2]
 ];
 
 const fadeUp = {
@@ -745,7 +821,7 @@ function Hero() {
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <PrimaryButton dark onClick={() => scrollToId("contact")}>Check Your Eligibility</PrimaryButton>
-            <OutlineButton onClick={() => scrollToId("programs")}>Download Brochure</OutlineButton>
+            <OutlineButton onClick={() => scrollToId("contact")}>Download Brochure</OutlineButton>
           </div>
           <div className="mt-9 flex flex-wrap gap-3">
             {trustPoints.map((point) => (
@@ -1250,34 +1326,86 @@ function GoogleReviews() {
 
 function Recruiters() {
   return (
-    <section className="overflow-hidden bg-zinc-950 px-4 py-20 text-white sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
+    <section className="relative overflow-hidden bg-zinc-950 px-4 py-20 text-white sm:px-6 lg:px-8">
+      <JapanMotif dark />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-300/40 to-transparent" />
+      <div className="relative mx-auto max-w-7xl">
         <SectionHeader
           light
           eyebrow="Japan Employer Landscape"
           title="Top Recruiters In Japan"
-          text="A quick look at major companies students commonly recognize while exploring Japan career pathways. This is an awareness section, not a placement partner or guaranteed interview list."
+          text="A pictographic look at major companies students commonly recognize while exploring Japan career pathways. This is an awareness section, not a placement partner or guaranteed interview list."
         />
-        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.06] py-6">
+
+        <div className="mb-8 grid gap-4 md:grid-cols-3">
+          {[
+            ["Automotive", "Toyota, Honda, Nissan, Suzuki, Mazda", BriefcaseBusiness],
+            ["Engineering", "Denso, Mitsubishi, FANUC, Komatsu", Factory],
+            ["Services", "Aeon, Uniqlo, Nichi Gakkan, Ajinomoto", Globe2]
+          ].map(([title, text, Icon], index) => (
+            <motion.div
+              key={title}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.08 }}
+              className="rounded-3xl border border-white/10 bg-white/[0.07] p-5 backdrop-blur"
+            >
+              <div className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-white text-red-600">
+                <Icon className="h-6 w-6" />
+              </div>
+              <h3 className="text-xl font-black">{title}</h3>
+              <p className="mt-2 text-sm font-semibold leading-6 text-zinc-300">{text}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.06] p-4 shadow-2xl backdrop-blur">
           <motion.div
-            className="flex w-max gap-4 px-4"
+            className="flex w-max gap-4"
             animate={{ x: ["0%", "-50%"] }}
-            transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+            transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
           >
-            {[...recruiterLogos, ...recruiterLogos].map((name, index) => (
+            {[...recruiterLogos, ...recruiterLogos].map(([name, src, sector], index) => (
               <div
                 key={`${name}-${index}`}
-                className="grid h-24 w-44 shrink-0 place-items-center rounded-3xl border border-white/10 bg-white text-center text-lg font-black tracking-tight text-zinc-950 shadow-lg"
+                className="group flex h-36 w-56 shrink-0 flex-col justify-between rounded-3xl border border-white/10 bg-white p-4 text-zinc-950 shadow-lg transition hover:-translate-y-1 hover:shadow-glow"
               >
-                {name}
+                <div className="grid h-20 place-items-center">
+                  <img src={src} alt={`${name} logo`} className="max-h-16 max-w-[10rem] object-contain" />
+                </div>
+                <div className="flex items-end justify-between gap-3 border-t border-zinc-100 pt-3">
+                  <div>
+                    <p className="text-sm font-black leading-tight">{name}</p>
+                    <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-red-600">{sector}</p>
+                  </div>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-zinc-950 text-white">
+                    <Factory className="h-4 w-4" />
+                  </span>
+                </div>
               </div>
             ))}
           </motion.div>
         </div>
-        <div className="mt-6 text-center">
-          <span className="rounded-full border border-white/10 bg-white/10 px-5 py-2 text-sm font-black text-zinc-200">
-            Many more companies across automotive, IT, hospitality, manufacturing and services
-          </span>
+
+        <div className="mt-8 rounded-[2rem] border border-white/10 bg-white/[0.07] p-5 backdrop-blur">
+          <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-sm font-black uppercase tracking-[0.18em] text-red-200">Many More</p>
+              <h3 className="mt-1 text-2xl font-black">Recognized Japan employer names</h3>
+            </div>
+            <p className="max-w-lg text-sm font-semibold leading-6 text-zinc-300">
+              Names shown here are for career awareness across automotive, IT, retail, hospitality, manufacturing and services.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {moreRecruiters.map((name) => (
+              <span key={name} className="rounded-full border border-white/10 bg-white px-4 py-2 text-sm font-black text-zinc-950">
+                {name}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -1358,65 +1486,309 @@ function FAQ() {
 }
 
 function LeadForm() {
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState("quiz");
+  const [activeQuestion, setActiveQuestion] = useState(0);
+  const [answers, setAnswers] = useState([]);
+  const [processingIndex, setProcessingIndex] = useState(0);
+  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    city: ""
+  });
+
+  const progress = Math.round(((activeQuestion + 1) / quizQuestions.length) * 100);
+
+  useEffect(() => {
+    if (step !== "processing") return undefined;
+
+    const messageTimer = window.setInterval(() => {
+      setProcessingIndex((item) => (item + 1) % processingMessages.length);
+    }, 800);
+
+    const finishTimer = window.setTimeout(() => {
+      setStep("teaser");
+    }, 2600);
+
+    return () => {
+      window.clearInterval(messageTimer);
+      window.clearTimeout(finishTimer);
+    };
+  }, [step]);
+
+  function startAssessment() {
+    setOpen(true);
+    setStep("quiz");
+    setActiveQuestion(0);
+    setAnswers([]);
+    setProcessingIndex(0);
+  }
+
+  function chooseAnswer(option) {
+    const nextAnswers = [...answers, option];
+    setAnswers(nextAnswers);
+
+    if (activeQuestion < quizQuestions.length - 1) {
+      setActiveQuestion((item) => item + 1);
+      return;
+    }
+
+    setStep("processing");
+  }
+
+  function submitGuide(event) {
+    event.preventDefault();
+    if (!formData.name || !formData.phone || !formData.email || !formData.city) return;
+    setSubmitted(true);
+    setOpen(false);
+  }
+
+  function downloadGuide() {
+    const guide = [
+      "Zenro Japan Career Guide",
+      "",
+      "Inside the full guide: career pathways, industries, preparation insights, student journeys, and interview readiness tips.",
+      "",
+      "A Zenro counsellor can help you understand the right Japanese learning level, career readiness track, and next preparation step."
+    ].join("\n");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([guide], { type: "text/plain" }));
+    link.download = "zenro-japan-career-guide.txt";
+    link.click();
+    URL.revokeObjectURL(link.href);
+  }
+
   return (
-    <section id="contact" className="bg-white px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.95fr_1.05fr]">
-        <div>
-          <p className="mb-3 text-sm font-black uppercase tracking-[0.18em] text-red-600">Check Your Eligibility</p>
-          <h2 className="text-4xl font-black leading-tight text-zinc-950 sm:text-5xl">Find Your Right Japan Pathway Before You Enroll</h2>
-          <p className="mt-6 text-lg leading-8 text-zinc-600">
-            If your goal is only to learn Japanese as a hobby, there are many language institutes. If you want Japanese to become a career skill, Zenro gives you a more complete pathway.
-          </p>
-          <div className="mt-8 space-y-3">
-            {["Language training", "Career workshops", "Mentor guidance", "Profile building", "Possible interview access after eligibility"].map((item) => (
-              <div key={item} className="flex items-center gap-3">
-                <Check className="h-5 w-5 text-red-600" />
-                <span className="font-semibold text-zinc-700">{item}</span>
-              </div>
-            ))}
-          </div>
+    <section id="contact" className="relative overflow-hidden bg-white px-4 py-20 sm:px-6 lg:px-8">
+      <JapanMotif />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(220,38,38,.12),transparent_32%),radial-gradient(circle_at_80%_12%,rgba(16,185,129,.08),transparent_28%)]" />
+      <div className="relative mx-auto max-w-7xl">
+        <div className="mx-auto max-w-4xl text-center">
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <p className="mb-3 text-sm font-black uppercase tracking-[0.18em] text-red-600">45-second assessment</p>
+            <h2 className="text-4xl font-black leading-tight text-zinc-950 sm:text-5xl">
+              Discover Your Japan Career Personality 🇯🇵
+            </h2>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-zinc-600">
+              Take this 45-second interactive assessment to explore career pathways and opportunities in Japan.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <PrimaryButton onClick={startAssessment} icon={Sparkles}>Start Assessment</PrimaryButton>
+              <OutlineButton icon={Download} onClick={startAssessment}>Download Brochure</OutlineButton>
+            </div>
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              {[
+                ["10", "quick questions"],
+                ["0", "typing in quiz"],
+                ["45s", "to unlock guide"]
+              ].map(([value, label]) => (
+                <div key={label} className="rounded-3xl border border-zinc-200 bg-white/75 p-4 shadow-soft backdrop-blur">
+                  <p className="text-3xl font-black text-zinc-950">{value}</p>
+                  <p className="mt-1 text-xs font-black uppercase tracking-[0.16em] text-red-600">{label}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
 
-        <form className="rounded-[2rem] border border-zinc-200 bg-zinc-50 p-5 shadow-soft sm:p-7">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[
-              ["Name", "text"],
-              ["Phone number", "tel"],
-              ["Current city", "text"],
-              ["Current profile", "text"]
-            ].map(([label, type]) => (
-              <label key={label} className="grid gap-2">
-                <span className="text-sm font-bold text-zinc-700">{label}</span>
-                <input type={type} className="h-12 rounded-2xl border border-zinc-200 bg-white px-4 outline-none transition focus:border-red-400 focus:ring-4 focus:ring-red-100" />
-              </label>
-            ))}
-          </div>
-          <label className="mt-4 grid gap-2">
-            <span className="text-sm font-bold text-zinc-700">Have you studied Japanese before?</span>
-            <select className="h-12 rounded-2xl border border-zinc-200 bg-white px-4 outline-none transition focus:border-red-400 focus:ring-4 focus:ring-red-100">
-              <option>No, I am a beginner</option>
-              <option>Yes, I know N5 basics</option>
-              <option>Yes, I have completed N5</option>
-              <option>Yes, I have completed N4 or above</option>
-            </select>
-          </label>
-          <label className="mt-4 grid gap-2">
-            <span className="text-sm font-bold text-zinc-700">Main goal</span>
-            <select className="h-12 rounded-2xl border border-zinc-200 bg-white px-4 outline-none transition focus:border-red-400 focus:ring-4 focus:ring-red-100">
-              <option>Learn Japanese</option>
-              <option>Work in Japan</option>
-              <option>Career growth</option>
-              <option>Not sure, need counselling</option>
-            </select>
-          </label>
-          <button type="button" className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-6 text-sm font-black text-white transition hover:bg-red-700">
-            Submit Counselling Request <ArrowRight className="h-4 w-4" />
-          </button>
-          <p className="mt-4 text-xs leading-6 text-zinc-500">
-            Zenro provides language training, career readiness support, and possible employer interview access for eligible candidates.
-          </p>
-        </form>
+        {submitted && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-12 overflow-hidden rounded-[2rem] border border-zinc-200 bg-zinc-950 p-6 text-white shadow-glow sm:p-8"
+          >
+            <div className="grid gap-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+              <div className="relative min-h-72 overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.07] p-6">
+                <div className="absolute right-6 top-6 h-28 w-28 rounded-full bg-red-500/20 blur-2xl" />
+                <motion.div
+                  animate={{ y: [0, -8, 0], rotate: [-1, 1, -1] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                  className="relative mx-auto mt-4 max-w-[14rem] rounded-3xl bg-white p-5 text-zinc-950 shadow-2xl"
+                >
+                  <div className="mb-5 h-2 rounded-full bg-gradient-to-r from-red-600 via-zinc-950 to-red-300" />
+                  <p className="text-xs font-black uppercase tracking-[0.2em] text-red-600">Zenro Guide</p>
+                  <h3 className="mt-4 text-3xl font-black leading-tight">Japan Career Pathways</h3>
+                  <div className="mt-6 space-y-2">
+                    <div className="h-2 rounded-full bg-zinc-200" />
+                    <div className="h-2 w-3/4 rounded-full bg-zinc-200" />
+                    <div className="h-2 w-1/2 rounded-full bg-red-200" />
+                  </div>
+                </motion.div>
+              </div>
+
+              <div>
+                <p className="mb-3 text-sm font-black uppercase tracking-[0.18em] text-red-200">Guide unlocked</p>
+                <h3 className="text-4xl font-black leading-tight sm:text-5xl">Your Japan Career Guide Is Ready 🇯🇵</h3>
+                <p className="mt-5 max-w-2xl text-lg leading-8 text-zinc-300">
+                  Download the complete guide covering career pathways, industries, preparation insights, and student journeys.
+                </p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <PrimaryButton dark icon={Download} onClick={downloadGuide}>Download Brochure</PrimaryButton>
+                  <OutlineButton icon={MessageCircle} onClick={() => scrollToId("contact")}>Talk To Our Team</OutlineButton>
+                </div>
+              </div>
+            </div>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {resourceCards.map(([label, Icon], index) => (
+                <motion.div
+                  key={label}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.06 }}
+                  className="rounded-3xl border border-white/10 bg-white/10 p-4"
+                >
+                  <Icon className="mb-4 h-6 w-6 text-red-200" />
+                  <p className="text-sm font-black leading-6">{label}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        )}
       </div>
+
+      {open && (
+        <div className="fixed inset-0 z-[80] grid place-items-center bg-zinc-950/85 px-4 py-6 backdrop-blur-md">
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[2rem] border border-white/20 bg-white/90 p-4 shadow-2xl backdrop-blur-xl sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="assessment-title"
+          >
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="absolute right-4 top-4 z-10 rounded-full border border-zinc-200 bg-white p-2 text-zinc-700 shadow-sm transition hover:bg-red-50 hover:text-red-600"
+              aria-label="Close assessment"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            {step === "quiz" && (
+              <motion.div key={activeQuestion} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} className="p-2 sm:p-4">
+                <div className="mb-8 pr-10">
+                  <div className="mb-3 flex items-center justify-between gap-4">
+                    <p className="text-xs font-black uppercase tracking-[0.18em] text-red-600">Building your career profile…</p>
+                    <p className="text-sm font-black text-zinc-500">{activeQuestion + 1}/{quizQuestions.length}</p>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-zinc-200">
+                    <motion.div className="h-full rounded-full bg-gradient-to-r from-red-600 to-zinc-950" animate={{ width: `${progress}%` }} />
+                  </div>
+                </div>
+                <h3 id="assessment-title" className="text-3xl font-black leading-tight text-zinc-950 sm:text-4xl">
+                  {quizQuestions[activeQuestion].q}
+                </h3>
+                <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                  {quizQuestions[activeQuestion].options.map((option, index) => (
+                    <motion.button
+                      key={option}
+                      type="button"
+                      onClick={() => chooseAnswer(option)}
+                      whileHover={{ y: -4 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="group min-h-24 rounded-3xl border border-zinc-200 bg-white p-5 text-left shadow-soft transition hover:border-red-200 hover:bg-red-50"
+                    >
+                      <div className="mb-4 flex items-center justify-between">
+                        <span className="grid h-9 w-9 place-items-center rounded-2xl bg-zinc-950 text-sm font-black text-white">{index + 1}</span>
+                        <ArrowRight className="h-5 w-5 text-zinc-300 transition group-hover:translate-x-1 group-hover:text-red-600" />
+                      </div>
+                      <span className="text-lg font-black leading-tight text-zinc-950">{option}</span>
+                    </motion.button>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
+            {step === "processing" && (
+              <div className="relative min-h-[32rem] overflow-hidden rounded-[1.5rem] bg-zinc-950 p-8 text-white">
+                <JapanLandmarkBackdrop />
+                <div className="relative grid min-h-[28rem] place-items-center text-center">
+                  <div>
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 1.4, repeat: Infinity, ease: "linear" }}
+                      className="mx-auto mb-8 grid h-24 w-24 place-items-center rounded-full border border-red-200/30 bg-white/10 shadow-glow"
+                    >
+                      <Sparkles className="h-9 w-9 text-red-200" />
+                    </motion.div>
+                    <h3 className="text-4xl font-black">Analyzing Your Responses…</h3>
+                    <motion.p
+                      key={processingMessages[processingIndex]}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="mt-5 text-lg font-bold text-red-100"
+                    >
+                      {processingMessages[processingIndex]}
+                    </motion.p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {step === "teaser" && (
+              <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} className="p-2 sm:p-4">
+                <div className="rounded-[1.5rem] bg-zinc-950 p-7 text-white shadow-glow">
+                  <p className="mb-3 text-sm font-black uppercase tracking-[0.18em] text-red-200">Quick insight</p>
+                  <h3 className="text-4xl font-black leading-tight">You show strong potential for global career opportunities 🇯🇵</h3>
+                  <p className="mt-5 text-lg leading-8 text-zinc-300">
+                    Your responses indicate strong growth-oriented career traits.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setStep("form")}
+                    className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-black text-zinc-950 transition hover:bg-red-50"
+                  >
+                    Unlock My Guide <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </motion.div>
+            )}
+
+            {step === "form" && (
+              <motion.form initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} onSubmit={submitGuide} className="p-2 sm:p-4">
+                <div className="mb-7">
+                  <p className="mb-3 text-sm font-black uppercase tracking-[0.18em] text-red-600">Guide access</p>
+                  <h3 className="text-3xl font-black leading-tight text-zinc-950 sm:text-4xl">
+                    Almost There. Unlock Your Japan Career Guide
+                  </h3>
+                  <p className="mt-4 text-base leading-7 text-zinc-600">
+                    Enter your details to receive your guide with pathways, preparation resources, and Japan career insights.
+                  </p>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {[
+                    ["name", "Full Name", "text", User],
+                    ["phone", "Mobile Number", "tel", Phone],
+                    ["email", "Email Address", "email", Mail],
+                    ["city", "City", "text", MapPin]
+                  ].map(([field, label, type, Icon]) => (
+                    <label key={field} className="group relative block">
+                      <Icon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400 transition group-focus-within:text-red-600" />
+                      <input
+                        type={type}
+                        required
+                        value={formData[field]}
+                        onChange={(event) => setFormData((current) => ({ ...current, [field]: event.target.value }))}
+                        placeholder=" "
+                        className="peer h-16 w-full rounded-2xl border border-zinc-200 bg-white/80 px-12 pt-4 font-bold text-zinc-950 outline-none transition focus:border-red-300 focus:ring-4 focus:ring-red-100"
+                      />
+                      <span className="pointer-events-none absolute left-12 top-2 text-xs font-black uppercase tracking-[0.14em] text-zinc-500 transition peer-placeholder-shown:top-5 peer-placeholder-shown:text-sm peer-placeholder-shown:normal-case peer-placeholder-shown:tracking-normal peer-focus:top-2 peer-focus:text-xs peer-focus:uppercase peer-focus:tracking-[0.14em] peer-focus:text-red-600">
+                        {label}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+                <button type="submit" className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-6 text-sm font-black text-white shadow-glow transition hover:bg-red-700">
+                  Get My Guide <Send className="h-4 w-4" />
+                </button>
+              </motion.form>
+            )}
+          </motion.div>
+        </div>
+      )}
     </section>
   );
 }
@@ -1457,7 +1829,7 @@ function Footer() {
         </div>
         <div className="flex flex-col justify-end gap-3 sm:flex-row lg:flex-col">
           <PrimaryButton dark onClick={() => scrollToId("contact")}>Check Your Eligibility</PrimaryButton>
-          <OutlineButton onClick={() => scrollToId("programs")}>Download Brochure</OutlineButton>
+          <OutlineButton onClick={() => scrollToId("contact")}>Download Brochure</OutlineButton>
         </div>
       </div>
       <div className="mx-auto mt-12 flex max-w-7xl flex-col justify-between gap-4 border-t border-white/10 pt-6 text-sm text-zinc-500 sm:flex-row">
