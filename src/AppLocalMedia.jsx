@@ -485,6 +485,14 @@ const resourceCards = [
   ["Interview Preparation Tips", Mic2]
 ];
 
+const LEAD_STORAGE_KEY = "zenro_july_intake_leads";
+const BROCHURE_URL = "/brochure.pdf";
+
+function saveLeadLocally(lead) {
+  const existing = JSON.parse(window.localStorage.getItem(LEAD_STORAGE_KEY) || "[]");
+  window.localStorage.setItem(LEAD_STORAGE_KEY, JSON.stringify([lead, ...existing]));
+}
+
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
   visible: { opacity: 1, y: 0 }
@@ -1581,6 +1589,9 @@ function LeadForm() {
   const [answers, setAnswers] = useState([]);
   const [processingIndex, setProcessingIndex] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [submittedLead, setSubmittedLead] = useState(null);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -1627,26 +1638,48 @@ function LeadForm() {
     setStep("processing");
   }
 
-  function submitGuide(event) {
+  async function submitGuide(event) {
     event.preventDefault();
     if (!formData.name || !formData.phone || !formData.email || !formData.city) return;
-    setSubmitted(true);
-    setOpen(false);
+    setSubmitting(true);
+    setSubmitError("");
+
+    const lead = {
+      ...formData,
+      source: "Zenro July Intake Landing Page",
+      submittedAt: new Date().toISOString(),
+      assessmentAnswers: answers,
+      userAgent: window.navigator.userAgent
+    };
+
+    try {
+      saveLeadLocally(lead);
+
+      const endpoint = import.meta.env.VITE_LEAD_ENDPOINT;
+      if (endpoint) {
+        await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(lead)
+        });
+      }
+
+      setSubmittedLead(lead);
+      setSubmitted(true);
+      setOpen(false);
+      setFormData({ name: "", phone: "", email: "", city: "" });
+    } catch (error) {
+      setSubmitError("Something went wrong while saving your details. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function downloadGuide() {
-    const guide = [
-      "Zenro Japan Career Guide",
-      "",
-      "Inside the full guide: career pathways, industries, preparation insights, student journeys, and interview readiness tips.",
-      "",
-      "A Zenro counsellor can help you understand the right Japanese learning level, career readiness track, and next preparation step."
-    ].join("\n");
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([guide], { type: "text/plain" }));
-    link.download = "zenro-japan-career-guide.txt";
+    link.href = BROCHURE_URL;
+    link.download = "zenro-july-intake-brochure.pdf";
     link.click();
-    URL.revokeObjectURL(link.href);
   }
 
   return (
@@ -1721,10 +1754,12 @@ function LeadForm() {
               </div>
 
               <div>
-                <p className="mb-3 text-sm font-black uppercase tracking-[0.18em] text-red-200">Guide unlocked</p>
-                <h3 className="text-4xl font-black leading-tight sm:text-5xl">Your Japan Career Guide Is Ready 🇯🇵</h3>
+                <p className="mb-3 text-sm font-black uppercase tracking-[0.18em] text-red-200">Assessment completed</p>
+                <h3 className="text-4xl font-black leading-tight sm:text-5xl">
+                  Thank you{submittedLead?.name ? `, ${submittedLead.name}` : ""}. Our expert team will guide you soon.
+                </h3>
                 <p className="mt-5 max-w-2xl text-lg leading-8 text-zinc-300">
-                  Download the complete guide covering career pathways, industries, preparation insights, and student journeys.
+                  Your details have been received. A Zenro counsellor will help you understand the right Japanese learning level, career readiness track, and next preparation step. Meanwhile, you can download the brochure.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <PrimaryButton dark icon={Download} onClick={downloadGuide}>Download Brochure</PrimaryButton>
@@ -1883,8 +1918,13 @@ function LeadForm() {
                     </label>
                   ))}
                 </div>
-                <button type="submit" className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-6 text-sm font-black text-white shadow-glow transition hover:bg-red-700">
-                  Get My Guide <Send className="h-4 w-4" />
+                {submitError && <p className="mt-4 rounded-2xl bg-red-50 p-4 text-sm font-bold text-red-700">{submitError}</p>}
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-6 text-sm font-black text-white shadow-glow transition hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-zinc-500"
+                >
+                  {submitting ? "Saving Your Details..." : "Submit My Details"} <Send className="h-4 w-4" />
                 </button>
               </motion.form>
             )}
